@@ -207,7 +207,7 @@ def onboard():
     console.print(f"[green]✓[/green] Created config at {config_path}")
     
     # Create workspace
-    workspace = get_workspace_path()
+    workspace = get_workspace_path() # 获取工作区路径，工作区是程序启动时决定的，一般从环境变量中获取
     console.print(f"[green]✓[/green] Created workspace at {workspace}")
     
     # Create default bootstrap files
@@ -222,8 +222,17 @@ def onboard():
 
 
 
-
-def _create_workspace_templates(workspace: Path):
+# 在工作去区下面创建agents.md、soul.md、user.md，memory/MEMORY.md，skills
+# 成功创建后，文件目录如下
+# workspace
+# ├── AGENTS.md
+# ├── SOUL.md
+# ├── USER.md
+# ├── memory
+# │   └── MEMORY.md
+# └── skills
+#     
+def _create_workspace_templates(workspace: Path):  
     """Create default workspace template files."""
     templates = {
         "AGENTS.md": """# Agent Instructions
